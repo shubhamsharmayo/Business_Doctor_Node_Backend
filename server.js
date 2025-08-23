@@ -50,7 +50,7 @@ app.get('/', (req, res) => {
         message: 'Server is running',
         timestamp: new Date().toISOString(),
         database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
-        version: 0.25
+        version: 0.27
     });
 });
 
