@@ -12,14 +12,15 @@ import FormData from "form-data";
 import dotenv from 'dotenv';
 dotenv.config();
 
-import Stripe from 'stripe';
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+// import Stripe from 'stripe';
+// const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 
 import { connectDB } from './db.js'; 
 import userRoute from './routes/user-route.js'
 import projectRoute from './routes/projectRoutes.js'
 import chatRoute from './routes/chatRoutes.js'
+import stripeRoute from './routes/stripeRoute.js'
 import mongoose from 'mongoose';
 
 import fs from 'fs';
@@ -78,118 +79,63 @@ app.post("/query", async (req, res) => {
   }
 });
 
-app.get('/subscribe', async (req, res) => {
-  const plan = req.query.plan
 
-  if(!plan){
-    return res.send('Subscription plan not found')
-  }
+// app.get('/subscribe', async (req, res) => {
+//   const plan = req.query.plan
 
-  let priceId
+//   if(!plan){
+//     return res.send('Subscription plan not found')
+//   }
 
-  switch (plan.toLowerCase()){
-    case 'starter':
-      priceId = 'price_1RxN4GRoAWhD6QEaiCLRTl5u'
-      break
+//   let priceId
 
-      case 'pro':
-        priceId = 'price_1RxOxdRoAWhD6QEa8SMg93SM'
-        break
+//   switch (plan.toLowerCase()){
+//     case 'starter':
+//       priceId = 'price_1RxN4GRoAWhD6QEaiCLRTl5u'
+//       break
 
-      default:
-        return res.send('Subscription plan not found')
+//       case 'pro':
+//         priceId = 'price_1RxOxdRoAWhD6QEa8SMg93SM'
+//         break
 
-  }
+//       default:
+//         return res.send('Subscription plan not found')
 
-
-  try {
-    const session = await stripe.checkout.sessions.create({
-      mode: 'subscription',
-      line_items: [
-        {
-          price: priceId,
-          quantity: 1,
-        },
-      ],
-      success_url: `${process.env.BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.BASE_URL}/cancel`,
-    });
-
-    // 👉 Send user to Stripe checkout
-    return res.redirect(session.url);
-  } catch (error) {
-    console.error('Stripe error:', error.message);
-    return res.status(500).send('An error occurred creating the session.');
-  }
-});
-
-app.get('/success', async (req, res) => {
-  const session = await stripe.checkout.sessions.retrieve(req.query.session_id);
-
-  console.log(session)
-
-  res.send('Subscribe successfully')
-});
-
-app.get('/cancel', (req,res)=> {
-  res,redirect('/');
-})
-app.get('/subscribe', async (req, res) => {
-  const plan = req.query.plan
-
-  if(!plan){
-    return res.send('Subscription plan not found')
-  }
-
-  let priceId
-
-  switch (plan.toLowerCase()){
-    case 'starter':
-      priceId = 'price_1RxN4GRoAWhD6QEaiCLRTl5u'
-      break
-
-      case 'pro':
-        priceId = 'price_1RxOxdRoAWhD6QEa8SMg93SM'
-        break
-
-      default:
-        return res.send('Subscription plan not found')
-
-  }
+//   }
 
 
-  try {
-    const session = await stripe.checkout.sessions.create({
-      mode: 'subscription',
-      line_items: [
-        {
-          price: priceId,
-          quantity: 1,
-        },
-      ],
-      success_url: `${process.env.BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.BASE_URL}/cancel`,
-    });
+//   try {
+//     const session = await stripe.checkout.sessions.create({
+//       mode: 'payment',
+//       line_items: [
+//         {
+//           price: priceId,
+//           quantity: 1,
+//         },
+//       ],
+//       success_url: `${process.env.BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
+//       cancel_url: `${process.env.BASE_URL}/cancel`,
+//     });
 
-    // 👉 Send user to Stripe checkout
-    return res.redirect(session.url);
-  } catch (error) {
-    console.error('Stripe error:', error.message);
-    return res.status(500).send('An error occurred creating the session.');
-  }
-});
+//     // 👉 Send user to Stripe checkout
+//     return res.redirect(session.url);
+//   } catch (error) {
+//     console.error('Stripe error:', error.message);
+//     return res.status(500).send('An error occurred creating the session.');
+//   }
+// });
 
-app.get('/success', async (req, res) => {
-  const session = await stripe.checkout.sessions.retrieve(req.query.session_id);
+// app.get('/success', async (req, res) => {
+//   const session = await stripe.checkout.sessions.retrieve(req.query.session_id);
 
-  console.log(session)
+//   console.log(session)
 
-  res.send('Subscribed successfully')
-});
+//   res.send('Subscribed successfully')
+// });
 
-app.get('/cancel', (req,res)=> {
-  res.redirect('/');
-})
+// app.get('/cancel', (req,res)=> {
+//   res.redirect('/');
+// })
 // Enhance CORS configuration
 app.use(cors());
 
@@ -226,6 +172,12 @@ app.use('/api/v1/projects', projectRoute);
 
 // //chat route
  app.use('/api/v1/chats', chatRoute);
+
+// stripe integration route
+app.use('/api/v1/stripe', stripeRoute);
+
+
+
 
 // // Health check route
 app.get('/', (req, res) => {
