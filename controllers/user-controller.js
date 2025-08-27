@@ -1,9 +1,8 @@
 // controllers/userController.ts
 import User from "../models/user-model.js";
 
-
 export const getUserData = async (req, res) => {
-   console.log(req)
+  console.log(req);
   const { clerkId } = req.params;
 
   if (!clerkId) return res.status(400).json({ error: "Missing clerkId" });
@@ -16,7 +15,6 @@ export const getUserData = async (req, res) => {
 };
 
 export const registerClient = async (req, res) => {
-  
   try {
     const { name, email, clerkId, role } = req.body;
 
@@ -47,8 +45,8 @@ export const registerClient = async (req, res) => {
         id: newUser._id,
         name: newUser.name,
         email: newUser.email,
-        role: newUser.role
-      }
+        role: newUser.role,
+      },
     });
   } catch (error) {
     console.error("Error saving client user:", error);
@@ -56,10 +54,9 @@ export const registerClient = async (req, res) => {
   }
 };
 
-
 //controller to assign coach to client
 export const assignCoachToClient = async (req, res) => {
-   console.log(req)
+  console.log(req);
   try {
     const { clientClerkId, coachClerkId } = req.body;
 
@@ -90,10 +87,7 @@ export const assignCoachToClient = async (req, res) => {
   }
 };
 
-
-
 export const getUserDataByEmail = async (req, res) => {
-   
   const { email } = req.params;
 
   if (!email) return res.status(400).json({ error: "Missing email" });
