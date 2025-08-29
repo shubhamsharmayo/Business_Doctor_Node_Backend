@@ -11,7 +11,7 @@ export async function requireAuth(req, res, next) {
 
     req.clerkUserId = session.userId;
     req.clerkSession = session;
-
+    console.log(session.userId)
     next();
   } catch (err) {
     console.error('Clerk verification error:', err.message);

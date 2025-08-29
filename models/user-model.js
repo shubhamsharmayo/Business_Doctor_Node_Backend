@@ -28,6 +28,14 @@ const userSchema = new mongoose.Schema(
       enum: ['client', 'admin'],
       default: 'client',
     },
+    isPurchased:{
+      type:Boolean,
+      default:false
+    },
+    plan:{
+      type:String,
+      trim:true
+    }
   },
   { timestamps: true }
 );
