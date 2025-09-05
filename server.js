@@ -21,6 +21,7 @@ import userRoute from './routes/user-route.js'
 import projectRoute from './routes/projectRoutes.js'
 import chatRoute from './routes/chatRoutes.js'
 import stripeRoute from './routes/stripeRoute.js'
+import userChatRoute from './routes/userChatRoute.js'
 import mongoose from 'mongoose';
 
 import fs from 'fs';
@@ -176,6 +177,8 @@ app.use('/api/v1/projects', projectRoute);
 // stripe integration route
 app.use('/api/v1/stripe', stripeRoute);
 
+app.use('/api/v1/userchat', userChatRoute)
+ 
 
 
 

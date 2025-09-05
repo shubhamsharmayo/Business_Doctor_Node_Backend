@@ -73,6 +73,7 @@ const checkSuccess = async (req, res) => {
       { new: true }
     );
     console.log(updateClient);
+
     await clerkClient.users.updateUser(clientClerkId, {
       publicMetadata: {
         isPurchased: true,

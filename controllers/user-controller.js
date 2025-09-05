@@ -2,7 +2,6 @@
 import User from "../models/user-model.js";
 
 export const getUserData = async (req, res) => {
-  console.log(req);
   const { clerkId } = req.params;
 
   if (!clerkId) return res.status(400).json({ error: "Missing clerkId" });
@@ -16,8 +15,8 @@ export const getUserData = async (req, res) => {
 
 export const registerClient = async (req, res) => {
   try {
-    const { name, email, clerkId, role } = req.body;
-
+    const { name, email, clerkId, role,imageUrl } = req.body;
+    console.log(name);
     if (!clerkId || !name || !email || !role) {
       return res.status(400).json({ message: "Missing required fields" });
     }
@@ -35,6 +34,7 @@ export const registerClient = async (req, res) => {
       name,
       email,
       role: role,
+      imageUrl
     });
 
     await newUser.save();
@@ -56,7 +56,6 @@ export const registerClient = async (req, res) => {
 
 //controller to assign coach to client
 export const assignCoachToClient = async (req, res) => {
-  console.log(req);
   try {
     const { clientClerkId, coachClerkId } = req.body;
 
