@@ -97,3 +97,25 @@ export const getUserDataByEmail = async (req, res) => {
 
   return res.status(200).json(data);
 };
+
+
+export const getMultipleClients = async (req, res) => {
+try {
+    const { clientIds } = req.body;
+    if (!clientIds || !Array.isArray(clientIds) || clientIds.length === 0) {
+      return res.status(400).json({ error: "Missing or invalid clientIds array" });
+    }
+    
+    const clients = await User.find({ clerkId: { $in: clientIds }, role: "client" });
+    console.log(clients)
+
+    if (!clients || clients.length === 0) {
+     return res.status(404).json({ error: "No clients found" });
+    }
+
+    return res.status(200).json(clients);
+} catch (error) {
+    console.error("Error fetching clients:", error);
+    return res.status(500).json({ error: "Server error" });
+}
+};
